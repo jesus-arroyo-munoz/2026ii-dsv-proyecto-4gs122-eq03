@@ -35,6 +35,18 @@ function crearFilaLibro(libro, numero) {
     disponibles.classList.add("agotado");
   }
 
+  // de lo ultimo que se hizo 
+  function crearFecha(iso) {
+  const time = document.createElement("time");
+  time.dateTime = iso;
+  time.textContent = new Date(`${iso}T12:00`).toLocaleDateString("es-PA", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+  return time;
+}
+
   fila.append(
     th,
     crearCeldaLibro(libro.autor),
@@ -58,6 +70,15 @@ async function cargarCatalogo() {
       throw new Error(`el servidor respondió ${respuesta.status}`);
     }
     const datos = await respuesta.json();
+    const fechaActualizacion = document.querySelector("#fecha-actualizacion");
+
+    // ultima parte
+if (fechaActualizacion && datos.actualizado) {
+  fechaActualizacion.textContent = "Catálogo actualizado al ";
+  fechaActualizacion.append(crearFecha(datos.actualizado));
+}
+
+
     const filas = datos.libros.map((libro, i) => crearFilaLibro(libro, i + 1));
     cuerpoCatalogo.replaceChildren(...filas);
     estadoCatalogo.textContent = ""; // todo bien: el estado se oculta solo
