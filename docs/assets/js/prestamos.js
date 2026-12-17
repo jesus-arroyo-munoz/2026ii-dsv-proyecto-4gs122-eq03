@@ -35,7 +35,7 @@ function sumarDias(iso, dias) {
 function motivoParaNoRenovar(prestamo) {
 if (cuenta.adeudos) return "Tienes adeudos pendientes.";
   if (cuenta.multas > 0) return "Tienes multas sin pagar.";
-  if (prestamo.renovaciones >= 3) return "Ya usaste las tres renovaciones.";
+  if (prestamo.renovaciones >= MAX_RENOVACIONES) return "Ya usaste las tres renovaciones.";
   return ""; // se puede renovar
 
 }
@@ -110,10 +110,16 @@ cuerpoPrestamos.addEventListener("click", (evento) => {
     return;
   }
   prestamo.renovaciones += 1;
-  prestamo.devolver = sumarDias(prestamo.devolver, 7); 
+  prestamo.devolver = sumarDias(prestamo.devolver, DIAS_POR_RENOVACION);
   pintarPrestamos();
-  avisoRenovacion.textContent =
-    `Renovaste «${prestamo.titulo}». Nueva fecha de devolución: ${prestamo.devolver}.`;
+
+  // RC3: el aviso muestra la nueva fecha en formato legible (1 dic 2026),
+  // reutilizando crearFecha() y sin innerHTML.
+  avisoRenovacion.replaceChildren(
+    `Renovaste «${prestamo.titulo}». Nueva fecha de devolución: `,
+    crearFecha(prestamo.devolver),
+    "."
+  );
 });
 
 
