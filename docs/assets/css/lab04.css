@@ -42,3 +42,9 @@
   border-inline-start: 4px solid var(--primario);
   background-color: var(--superficie);
 }
+
+.actualizacion-catalogo {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  margin-block: 0 var(--e2);
+}
