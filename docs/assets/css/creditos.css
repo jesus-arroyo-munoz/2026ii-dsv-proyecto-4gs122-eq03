@@ -1,0 +1,46 @@
+/* creditos.css · Proyecto semestral · RC1: página de créditos
+   Usa las variables de base.css, así que funciona igual en modo oscuro. */
+
+/* Tarjetas del equipo: Grid que se acomoda solo, sin @media.
+   Cada columna mide al menos 16rem; las que quepan se reparten el resto. */
+.equipo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--e2);
+}
+
+.equipo article {
+  padding: var(--e2);
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-top: 4px solid var(--primario);
+  border-radius: var(--radio);
+}
+
+.equipo h3 {
+  margin: 0 0 var(--e1);
+  font-size: 1.25rem;
+}
+
+.equipo p {
+  margin: 0 0 var(--e1);
+}
+
+.codigo {
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+.equipo a {
+  display: inline-block;
+  min-height: 24px;
+}
+
+.datos-proyecto dt {
+  margin-top: var(--e2);
+  font-weight: 700;
+}
+
+.datos-proyecto dd {
+  margin: 0;
+}
