@@ -17,6 +17,18 @@ function crearCeldaLibro(texto, headers) {
 }
 
 // TODO B3 crearFilaLibro(libro, numero): un <tr> igual a los del Laboratorio 3.
+function crearFecha(iso) {
+  const time = document.createElement("time");
+  time.dateTime = iso;
+  time.textContent = new Date(`${iso}T12:00`).toLocaleDateString("es-PA", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+  return time;
+}
+
+// TODO B3 crearFilaLibro(libro, numero): un <tr> igual a los del Laboratorio 3.
 function crearFilaLibro(libro, numero) {
   const id = `lib-${numero}`;
   const fila = document.createElement("tr");
@@ -34,18 +46,6 @@ function crearFilaLibro(libro, numero) {
   if (libro.disponibles === 0) {
     disponibles.classList.add("agotado");
   }
-
-  // de lo ultimo que se hizo 
-  function crearFecha(iso) {
-  const time = document.createElement("time");
-  time.dateTime = iso;
-  time.textContent = new Date(`${iso}T12:00`).toLocaleDateString("es-PA", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-  return time;
-}
 
   fila.append(
     th,
